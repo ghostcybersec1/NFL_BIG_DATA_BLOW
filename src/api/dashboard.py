@@ -13,22 +13,30 @@ import streamlit as st
 st.set_page_config(page_title="Combine to Field", layout="wide")
 st.title("Combine mirror drill → NFL pass protection")
 st.caption("NFL Big Data Bowl 2027 research dashboard · evidence and position references")
-st.write("Upload one player's 10 Hz pass-protection mirror-drill tracking as a CSV with `time_ms` and `speed` columns. The service compares movement with historical Combine players and displays an observed rookie position benchmark.")
+st.write("Explore a synthetic mirror drill or upload one player's 10 Hz tracking CSV. The service compares drill movement with historical Combine players and displays an observed rookie position benchmark.")
 
 position = st.selectbox("Position", ["C", "G", "T"])
-uploaded = st.file_uploader("Mirror-drill tracking CSV", type=["csv"])
-if uploaded is None:
-    st.info("Upload a CSV to assess the drill. The sample below contains synthetic values for trying the interface.")
-    sample = Path(__file__).resolve().parents[2] / "examples/mirror_drill_sample.csv"
-    if sample.is_file():
-        st.download_button("Download synthetic CSV example", sample.read_text(),
-                           file_name="mirror_drill_sample.csv", mime="text/csv")
-    st.stop()
+mode = st.radio("Input", ["Try synthetic demo", "Upload CSV"], horizontal=True)
+sample = Path(__file__).resolve().parents[2] / "examples/mirror_drill_sample.csv"
 
 try:
-    data = pd.read_csv(io.BytesIO(uploaded.getvalue()))
-    if list(data.columns) != ["time_ms", "speed"]:
-        raise ValueError("CSV must have exactly these columns, in order: time_ms,speed")
+    if mode == "Try synthetic demo":
+        st.info("This drill is synthetic. Change its speed to explore the display; it is not a real prospect or a performance forecast.")
+        speed_scale = st.slider("Demo speed scale", min_value=0.50, max_value=1.50,
+                                value=1.00, step=0.05)
+        data = pd.read_csv(sample)
+        data["speed"] = (data["speed"] * speed_scale).round(3)
+    else:
+        uploaded = st.file_uploader("Mirror-drill tracking CSV", type=["csv"])
+        if uploaded is None:
+            st.info("Upload a CSV with exactly two columns: `time_ms,speed`.")
+            if sample.is_file():
+                st.download_button("Download synthetic CSV example", sample.read_text(),
+                                   file_name="mirror_drill_sample.csv", mime="text/csv")
+            st.stop()
+        data = pd.read_csv(io.BytesIO(uploaded.getvalue()))
+        if list(data.columns) != ["time_ms", "speed"]:
+            raise ValueError("CSV must have exactly these columns, in order: time_ms,speed")
     data = data.apply(pd.to_numeric, errors="raise")
     if data.isna().any().any():
         raise ValueError("CSV contains missing values")
@@ -45,7 +53,7 @@ except (ValueError, HTTPError, URLError, json.JSONDecodeError, TypeError) as exc
 left, right = st.columns(2)
 with left:
     st.plotly_chart(px.line(data, x="time_ms", y="speed", title="Mirror-drill speed over time"),
-                    use_container_width=True)
+                    width="stretch")
 with right:
     st.metric("Drill p90 speed", f"{result['drill']['p90_speed_source_unit']:.2f}")
     st.metric("Approx. position percentile of p90 speed", f"{result['drill']['approx_p90_speed_percentile']:.0f}th")

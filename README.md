@@ -71,7 +71,7 @@ The offensive-line notebook has 38 development and 20 holdout players with at le
    .venv/bin/streamlit run src/api/dashboard.py
    ```
 
-   Visit `http://127.0.0.1:8000/docs` for the API and `http://localhost:8501` for the dashboard. Upload [the synthetic example CSV](examples/mirror_drill_sample.csv) to try the interface. `/assess` accepts one 10 Hz mirror drill with 20–500 frames of `time_ms` and `speed`; it checks sampling quality and returns an approximate position percentile, plus the aggregate observed rookie pressure-rate reference and its player-bootstrap interval. It does **not** infer a player's individual NFL pressure rate.
+   Visit `http://127.0.0.1:8000/docs` for the API and `http://localhost:8501` for the dashboard. The dashboard opens with a synthetic drill you can explore using the position selector and speed slider; you can also upload [the example CSV](examples/mirror_drill_sample.csv) or your own data. `/assess` accepts one 10 Hz mirror drill with 20–500 frames of `time_ms` and `speed`; it checks sampling quality and returns an approximate position percentile, plus the aggregate observed rookie pressure-rate reference and its player-bootstrap interval. It does **not** infer a player's individual NFL pressure rate.
 
    For batch assessment, pass a CSV with `prospect_id,position,time_ms,speed` columns to `python -m batch.assess_csv input.csv output.json`. The batch job uses the same inference function as the API.
 
