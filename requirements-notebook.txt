@@ -1,0 +1,8 @@
+# Phase 1 notebook only; freeze a full environment after the data audit.
+pandas>=2.2,<3
+numpy>=2,<3
+great_expectations>=1.25,<2
+nbformat>=5,<6
+ipykernel>=6,<8
+kaggle>=2,<3
+six>=1.16,<2  # required by the current Kaggle CLI package

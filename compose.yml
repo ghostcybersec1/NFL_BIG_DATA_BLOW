@@ -1,0 +1,23 @@
+services:
+  api:
+    image: nfl-bdb:local
+    build: .
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+  dashboard:
+    image: nfl-bdb:local
+    command: ["streamlit", "run", "src/api/dashboard.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    environment:
+      NFL_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    ports:
+      - "8501:8501"

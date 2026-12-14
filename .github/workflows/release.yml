@@ -1,0 +1,46 @@
+name: Build and publish evaluated AWS image
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install research and service dependencies
+        run: pip install -r requirements-model.lock.txt -r requirements-service.lock.txt -e .
+      - name: Download competition CSVs inside the runner
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          mkdir -p data/raw
+          kaggle competitions download nfl-big-data-bowl-2027 -p data/raw --unzip
+      - name: Validate, train, evaluate, and build aggregate reference
+        run: python -m batch.run --data-dir data/raw --root . --trials 12
+      - name: Test application code
+        run: python -m unittest discover -s tests -v
+      - name: Authenticate to AWS with GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Log in to private ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push evaluated image
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+          SHA: ${{ github.sha }}
+        run: |
+          docker build -t "$REGISTRY/$REPOSITORY:$SHA" .
+          docker tag "$REGISTRY/$REPOSITORY:$SHA" "$REGISTRY/$REPOSITORY:production"
+          docker push "$REGISTRY/$REPOSITORY:$SHA"
+          docker push "$REGISTRY/$REPOSITORY:production"

@@ -1,0 +1,39 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install test and application dependencies
+        run: pip install -r requirements-model.lock.txt -r requirements-service.lock.txt -e .
+      - name: Test quality, features, and inference
+        run: python -m unittest discover -s tests -v
+      - name: Build a service image with a synthetic reference
+        run: |
+          python tests/make_synthetic_artifact.py
+          docker build -t nfl-bdb:ci .
+      - name: Smoke test API image
+        run: |
+          docker run -d --name nfl-bdb-ci -p 8000:8000 nfl-bdb:ci
+          python - <<'PY'
+          import json, time
+          from urllib.request import urlopen
+          for _ in range(30):
+              try:
+                  data = json.load(urlopen("http://127.0.0.1:8000/health", timeout=2))
+                  assert data["status"] == "ok"
+                  break
+              except Exception:
+                  time.sleep(1)
+          else:
+              raise RuntimeError("API image did not become healthy")
+          PY

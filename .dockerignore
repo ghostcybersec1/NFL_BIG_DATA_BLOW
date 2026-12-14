@@ -1,0 +1,13 @@
+.venv
+.git
+.github
+data
+reports
+mlruns
+notebooks
+infra
+tests
+__pycache__
+*.pyc
+artifacts/*
+!artifacts/ol_reference.json

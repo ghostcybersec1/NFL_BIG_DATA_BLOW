@@ -1,0 +1,8 @@
+-r requirements-notebook.txt
+scikit-learn>=1.10,<2
+xgboost>=3.4,<4
+optuna>=5.1,<6
+mlflow>=3.18,<4
+scipy>=1.16,<2
+joblib>=1.5,<2
+plotly>=6,<7
