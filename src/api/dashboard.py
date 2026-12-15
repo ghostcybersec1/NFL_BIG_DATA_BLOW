@@ -13,6 +13,7 @@ import streamlit as st
 st.set_page_config(page_title="NFL Combine distance audit", layout="wide")
 st.title("When distance is not distance")
 st.caption("NFL Big Data Bowl 2027 · Combine tracking to rookie game performance")
+FIGURES = Path(__file__).resolve().parent / "assets"
 try:
     with urlopen(os.environ.get("NFL_API_URL", "http://localhost:8000") + "/distance-study",
                  timeout=10) as response:
@@ -28,6 +29,7 @@ st.write("The competition dictionary describes `dis` as distance in yards. In th
 rank = pd.DataFrame(study["rank_changes"])
 checks = pd.DataFrame(study["field_checks"])
 correlations = pd.DataFrame(study["getoff_correlations"])
+adjusted = pd.DataFrame(study["position_adjusted"])
 year_2025 = rank.set_index("year").loc[2025]
 combine_check = checks[checks.source.eq("Combine")]
 game_check = checks[checks.source.eq("Game")]
@@ -36,9 +38,22 @@ col1.metric("2025 ranks shifted ≥10 places",
             f"{int(year_2025.players_shifting_10_plus)} / {int(year_2025.players)}")
 col2.metric("Combine median dis / step²", f"{combine_check.dis_over_step_squared.median():.3f}")
 col3.metric("Game median dis / step", f"{game_check.dis_over_step.median():.3f}")
+eligible_rushers = int(correlations.loc[correlations.metric.eq("Reported dis sum"), "players"].sum())
 st.caption(f"{int(combine_check.frames.sum()):,} moving Combine frames; first 500,000 game rows per season. "
-           "NFL get-off analysis: 70 eligible rookie pass rushers.")
+           f"NFL get-off analysis: {eligible_rushers} eligible rookie pass rushers.")
 st.info(study["scouting_decision"])
+
+st.subheader("Figures from the submitted Kaggle notebook")
+figure_tabs = st.tabs(["1 · Tracking field", "2 · Movement ranks", "3 · NFL get-off"])
+with figure_tabs[0]:
+    st.image(FIGURES / "figure_1_distance_encoding.png",
+             caption="Reported dis versus coordinate displacement in Combine and game tracking.")
+with figure_tabs[1]:
+    st.image(FIGURES / "figure_2_rank_changes.png",
+             caption="Within-year pass-rush movement rank changes after reconstructing path from x/y.")
+with figure_tabs[2]:
+    st.image(FIGURES / "figure_3_getoff_link.png",
+             caption="Drill-to-game get-off correlations with player-bootstrap intervals.")
 
 left, right = st.columns(2)
 with left:
@@ -67,9 +82,14 @@ st.subheader("Tracking measurement by cohort")
 st.dataframe(checks[["source", "year", "frames", "step_over_speed_time",
                      "dis_over_step", "dis_over_step_squared"]].round(3),
              hide_index=True, width="stretch")
+st.subheader("Position and cohort adjusted association")
+st.dataframe(adjusted[["feature", "players", "seconds_per_1sd", "ci_low", "ci_high"]].round(3),
+             hide_index=True, width="stretch")
 st.warning(study["limitation"])
 st.caption("The 2025 outcome was previously examined. Movement ranks are not player-quality ranks.")
 st.link_button("Open reproducible Kaggle notebook", study["notebook_url"])
+st.link_button("Open submitted Kaggle writeup",
+               "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/writeups/new-writeup-1797316302997")
 
 st.divider()
 st.subheader("Tracking distance audit")
