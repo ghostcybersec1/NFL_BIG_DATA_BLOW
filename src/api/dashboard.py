@@ -88,8 +88,6 @@ st.dataframe(adjusted[["feature", "players", "seconds_per_1sd", "ci_low", "ci_hi
 st.warning(study["limitation"])
 st.caption("The 2025 outcome was previously examined. Movement ranks are not player-quality ranks.")
 st.link_button("Open reproducible Kaggle notebook", study["notebook_url"])
-st.link_button("Open submitted Kaggle writeup",
-               "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/writeups/new-writeup-1797316302997")
 
 st.divider()
 st.subheader("Tracking distance audit")
