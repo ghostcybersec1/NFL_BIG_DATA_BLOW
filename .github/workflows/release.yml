@@ -23,7 +23,9 @@ jobs:
           mkdir -p data/raw
           kaggle competitions download nfl-big-data-bowl-2027 -p data/raw --unzip
       - name: Validate, train, evaluate, and build aggregate reference
-        run: python -m batch.run --data-dir data/raw --root . --trials 12
+        run: |
+          python -m batch.run --data-dir data/raw --root . --trials 12
+          python -m batch.distance_study --data-dir data/raw --output artifacts/distance_study.json
       - name: Test application code
         run: python -m unittest discover -s tests -v
       - name: Authenticate to AWS with GitHub OIDC

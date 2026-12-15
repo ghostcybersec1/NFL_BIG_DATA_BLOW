@@ -31,6 +31,8 @@ jobs:
               try:
                   data = json.load(urlopen("http://127.0.0.1:8000/health", timeout=2))
                   assert data["status"] == "ok"
+                  study = json.load(urlopen("http://127.0.0.1:8000/distance-study", timeout=2))
+                  assert study["rank_changes"][2]["players_shifting_10_plus"] == 25
                   break
               except Exception:
                   time.sleep(1)

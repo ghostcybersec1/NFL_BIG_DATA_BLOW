@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "title": "When distance is not distance",
+  "population": "2023\u20132025 Combine PASS_RUSH_DRILL; rookie REG DE/DT/NT/OLB with >=50 get-off plays",
+  "field_checks": [
+    {
+      "source": "Combine",
+      "year": 2023,
+      "frames": 98719,
+      "step_over_speed_time": 0.9929531472708896,
+      "dis_over_step": 0.4160229299003444,
+      "dis_over_step_squared": 0.9623073844704176
+    },
+    {
+      "source": "Combine",
+      "year": 2024,
+      "frames": 108498,
+      "step_over_speed_time": 0.9942911619753922,
+      "dis_over_step": 0.3986279152567055,
+      "dis_over_step_squared": 0.9623073846153837
+    },
+    {
+      "source": "Combine",
+      "year": 2025,
+      "frames": 108049,
+      "step_over_speed_time": 0.994548895635615,
+      "dis_over_step": 0.41038845565594734,
+      "dis_over_step_squared": 0.9595798870733558
+    },
+    {
+      "source": "Game",
+      "year": 2023,
+      "frames": 344414,
+      "step_over_speed_time": 1.0144381649847023,
+      "dis_over_step": 0.9989685402103051,
+      "dis_over_step_squared": 3.370786516853935
+    },
+    {
+      "source": "Game",
+      "year": 2024,
+      "frames": 348878,
+      "step_over_speed_time": 1.014995639219676,
+      "dis_over_step": 0.998996055680924,
+      "dis_over_step_squared": 3.3513513513512043
+    },
+    {
+      "source": "Game",
+      "year": 2025,
+      "frames": 347261,
+      "step_over_speed_time": 1.0163945352271848,
+      "dis_over_step": 0.998968540210292,
+      "dis_over_step_squared": 3.405221339387102
+    }
+  ],
+  "rank_changes": [
+    {
+      "year": 2023,
+      "players": 37,
+      "rank_rho": 0.5979137031768611,
+      "median_rank_shift": 4.0,
+      "players_shifting_10_plus": 9,
+      "reported_dis_vs_speed_rho": 0.8560929350403034
+    },
+    {
+      "year": 2024,
+      "players": 37,
+      "rank_rho": 0.4793741109530583,
+      "median_rank_shift": 8.0,
+      "players_shifting_10_plus": 13,
+      "reported_dis_vs_speed_rho": 0.6401137980085349
+    },
+    {
+      "year": 2025,
+      "players": 44,
+      "rank_rho": 0.20606060606060606,
+      "median_rank_shift": 11.5,
+      "players_shifting_10_plus": 25,
+      "reported_dis_vs_speed_rho": 0.8586328400281887
+    }
+  ],
+  "getoff_correlations": [
+    {
+      "year": 2023,
+      "metric": "Reported dis sum",
+      "players": 20,
+      "spearman_rho": -0.49624060150375937,
+      "ci_low": -0.7652730700111109,
+      "ci_high": -0.1337284701114489
+    },
+    {
+      "year": 2023,
+      "metric": "Reconstructed path",
+      "players": 20,
+      "spearman_rho": -0.20902255639097742,
+      "ci_low": -0.6684684426464446,
+      "ci_high": 0.30238582166143435
+    },
+    {
+      "year": 2023,
+      "metric": "Recorded p90 speed",
+      "players": 20,
+      "spearman_rho": -0.5654135338345864,
+      "ci_low": -0.8353845904733705,
+      "ci_high": -0.1355894656977396
+    },
+    {
+      "year": 2024,
+      "metric": "Reported dis sum",
+      "players": 22,
+      "spearman_rho": -0.365330321852061,
+      "ci_low": -0.7297082672016704,
+      "ci_high": 0.137660347360974
+    },
+    {
+      "year": 2024,
+      "metric": "Reconstructed path",
+      "players": 22,
+      "spearman_rho": -0.11801242236024848,
+      "ci_low": -0.6302131791081349,
+      "ci_high": 0.3631799823082882
+    },
+    {
+      "year": 2024,
+      "metric": "Recorded p90 speed",
+      "players": 22,
+      "spearman_rho": -0.4771315640880858,
+      "ci_low": -0.7711711483040589,
+      "ci_high": -0.05561307273093828
+    },
+    {
+      "year": 2025,
+      "metric": "Reported dis sum",
+      "players": 28,
+      "spearman_rho": -0.44991789819376027,
+      "ci_low": -0.7114720772140739,
+      "ci_high": -0.09806354695676255
+    },
+    {
+      "year": 2025,
+      "metric": "Reconstructed path",
+      "players": 28,
+      "spearman_rho": 0.002736726874657909,
+      "ci_low": -0.3807343740074955,
+      "ci_high": 0.38805606445949525
+    },
+    {
+      "year": 2025,
+      "metric": "Recorded p90 speed",
+      "players": 28,
+      "spearman_rho": -0.3968253968253968,
+      "ci_low": -0.710461084488786,
+      "ci_high": -0.03380654279887893
+    }
+  ],
+  "position_adjusted": [
+    {
+      "feature": "reported_dis_sum",
+      "players": 70,
+      "seconds_per_1sd": -0.016091101073193975,
+      "ci_low": -0.039468360487178285,
+      "ci_high": 0.022551588605005238
+    },
+    {
+      "feature": "reconstructed_path_yards",
+      "players": 70,
+      "seconds_per_1sd": -0.021597254767329332,
+      "ci_low": -0.05199444787583296,
+      "ci_high": 0.027870911278267966
+    },
+    {
+      "feature": "p90_speed_yps",
+      "players": 70,
+      "seconds_per_1sd": -0.00984914108784267,
+      "ci_low": -0.04145232500549196,
+      "ci_high": 0.019278227401995165
+    }
+  ],
+  "source_file_bytes": {
+    "players.csv": 47301,
+    "games.csv": 43174,
+    "player_play.csv": 146879042,
+    "combine_tracking.csv": 83788174,
+    "game_tracking_2023.csv": 335463637,
+    "game_tracking_2024.csv": 717952893,
+    "game_tracking_2025.csv": 1022575093
+  },
+  "outcome_status": "exploratory_2025_previously_examined",
+  "scouting_decision": "Reconstruct Combine path from x/y and keep speed separate; do not rank prospects by summed Combine dis.",
+  "limitation": "Position-and-cohort-adjusted intervals include zero; no individual prospect forecast is validated.",
+  "notebook_url": "https://www.kaggle.com/code/alberttableau/nfl-2027-pass-rush-distance-audit"
+}

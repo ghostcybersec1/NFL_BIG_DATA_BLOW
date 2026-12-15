@@ -11,3 +11,4 @@ __pycache__
 *.pyc
 artifacts/*
 !artifacts/ol_reference.json
+!artifacts/distance_study.json

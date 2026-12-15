@@ -33,7 +33,7 @@ def assess(position: str, frames: list[dict], artifact: dict | None = None) -> d
     if not np.isfinite(times).all() or not np.isfinite(speeds).all():
         raise ValueError("time_ms and speed must be finite")
     if (speeds < 0).any() or (speeds > 30).any():
-        raise ValueError("speed must be between 0 and 30 in the Combine source unit")
+        raise ValueError("speed must be between 0 and 30 yards per second")
     dt = np.diff(times)
     if (dt <= 0).any():
         raise ValueError("time_ms must be strictly increasing")

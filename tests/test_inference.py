@@ -7,6 +7,8 @@ import pandas as pd
 
 from inference_pipeline.assess import assess
 from batch.assess_csv import run as batch_assess
+from feature_pipeline.tracking_physics import audit_distance
+from inference_pipeline.study import load_distance_study
 
 
 class InferenceTests(unittest.TestCase):
@@ -55,6 +57,35 @@ class InferenceTests(unittest.TestCase):
                 result = batch_assess(source, target)[0]
             self.assertTrue(target.is_file())
             self.assertEqual(result["drill"], assess("G", self.frames, self.artifact)["drill"])
+
+    def test_tracking_audit_separates_distance_from_squared_step(self):
+        def track(dis_value):
+            return [{"time_ms": i * 100, "x": 40 + i * .3, "y": 20,
+                     "speed": 3, "dis": 0 if i == 0 else dis_value}
+                    for i in range(30)]
+
+        combine_like = audit_distance(track(.09))
+        game_like = audit_distance(track(.3))
+        self.assertEqual(combine_like["observed_dis_encoding"], "squared_step")
+        self.assertEqual(game_like["observed_dis_encoding"], "distance")
+        self.assertAlmostEqual(combine_like["coordinate_path_yards"], 8.7)
+        self.assertAlmostEqual(combine_like["reported_dis_sum"], 2.61)
+        self.assertAlmostEqual(combine_like["median_step_over_speed_time"], 1, places=5)
+
+    def test_tracking_audit_rejects_unordered_frames(self):
+        track = [{"time_ms": i * 100, "x": 40 + i * .3, "y": 20,
+                  "speed": 3, "dis": .09} for i in range(30)]
+        track[10]["time_ms"] = 900
+        with self.assertRaisesRegex(ValueError, "strictly increasing"):
+            audit_distance(track)
+
+    def test_released_study_is_aggregate_and_matches_published_result(self):
+        study = load_distance_study()
+        self.assertEqual(study["outcome_status"], "exploratory_2025_previously_examined")
+        self.assertEqual(study["rank_changes"][2]["players_shifting_10_plus"], 25)
+        self.assertEqual(sum(row["players"] for row in study["getoff_correlations"]
+                             if row["metric"] == "Reported dis sum"), 70)
+        self.assertNotIn("nfl_id", str(study))
 
 
 if __name__ == "__main__":
