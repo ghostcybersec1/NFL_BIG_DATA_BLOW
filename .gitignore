@@ -9,6 +9,7 @@ __pycache__/
 .env
 .env.*
 data/*
+!data/README.md
 !data/raw/
 !data/processed/
 data/raw/**
@@ -16,9 +17,14 @@ data/raw/**
 data/processed/**
 !data/processed/.gitkeep
 reports/
-artifacts/
+artifacts/*
+!artifacts/distance_study.json
+!artifacts/ol_reference.json
 mlruns/
 *.pkl
 *.joblib
-notebooks/
+notebooks/*
+!notebooks/06_distance_trap_submission.ipynb
+!notebooks/06_distance_trap_submission.py
 *.ipynb
+!notebooks/06_distance_trap_submission.ipynb

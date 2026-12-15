@@ -14,6 +14,7 @@ st.set_page_config(page_title="NFL Combine distance audit", layout="wide")
 st.title("When distance is not distance")
 st.caption("NFL Big Data Bowl 2027 · Combine tracking to rookie game performance")
 FIGURES = Path(__file__).resolve().parent / "assets"
+st.image(FIGURES / "cover_distance_generated.png", width=560)
 try:
     with urlopen(os.environ.get("NFL_API_URL", "http://localhost:8000") + "/distance-study",
                  timeout=10) as response:

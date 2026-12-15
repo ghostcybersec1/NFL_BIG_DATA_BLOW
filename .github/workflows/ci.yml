@@ -17,9 +17,8 @@ jobs:
         run: pip install -r requirements-model.lock.txt -r requirements-service.lock.txt -e .
       - name: Test quality, features, and inference
         run: python -m unittest discover -s tests -v
-      - name: Build a service image with a synthetic reference
+      - name: Build the service image with released aggregate data
         run: |
-          python tests/make_synthetic_artifact.py
           docker build -t nfl-bdb:ci .
       - name: Smoke test API image
         run: |

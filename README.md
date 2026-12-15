@@ -4,7 +4,7 @@ An evidence-first portfolio project linking NFL Scouting Combine tracking to lat
 
 ## Current stage
 
-The research notebooks are **excluded from GitHub**. The competition notebook is [public on Kaggle](https://www.kaggle.com/code/alberttableau/nfl-2027-pass-rush-distance-audit). Run `notebooks/01_data_audit.ipynb` first; it inventories competition CSVs, hashes files, checks quality with Great Expectations, and measures player-ID overlap. `notebooks/02_receiver_separation_validated.ipynb` tests receiver separation, `notebooks/03_ol_pressure_research.ipynb` tests offensive-line pressure, `notebooks/04_contextual_ol_mirror_research.ipynb` tests lateral reversal recovery with play context, and `notebooks/05_wr_go_route_probe.ipynb` checks a route-matched receiver hypothesis. `notebooks/06_distance_trap_submission.ipynb` is the self-contained local source of the competition entry. Notebooks 03–06 have paired local `.py` sources for repeatable execution.
+The exact competition notebook, [notebooks/06_distance_trap_submission.ipynb](notebooks/06_distance_trap_submission.ipynb), and its `.py` source are checked in and [public on Kaggle](https://www.kaggle.com/code/alberttableau/nfl-2027-pass-rush-distance-audit). Earlier exploratory notebooks remain local. The competition notebook runs on the Kaggle data attachment or a local `data/raw/` download.
 
 The first research question asks whether Combine comeback-route movement adds information about later wide-receiver separation beyond standard Combine measurements. The first outcome is rookie-season median separation at pass forward. This is a regression task; classification would require a separate, meaningful binary outcome.
 
@@ -12,7 +12,7 @@ The current product is an **evidence and drill diagnostics service**. The footba
 
 ## Submitted competition entry
 
-The self-contained local notebook `notebooks/06_distance_trap_submission.ipynb` investigates a concrete scouting error in the official tracking files. In all three Combine cohorts, reported `dis` behaves approximately like squared frame displacement, although the data dictionary calls it distance in yards. Game `dis` behaves like ordinary distance. Reconstructing pass-rush drill path from x/y moves **25 of 44** 2025 participants by at least ten within-year movement rank places compared with summing Combine `dis`. Among 70 rookie pass rushers with at least 50 recorded get-off plays, the apparent Combine `dis`–get-off correlation is present in each cohort, while reconstructed path length has no consistent relationship. Position-adjusted intervals span zero, so this is a measurement and decision-quality finding, not a prospect forecast. The Kaggle notebook completed successfully and is public; the competition writeup shows **Submitted!** to its owner in Kaggle. The writeup URL currently returns 404 to an anonymous visitor, so the portfolio links to the public notebook instead. `python -m batch.distance_study` reproduces the notebook's aggregate statistics from raw CSVs for the API and dashboard. The dashboard includes the same three figures plus interactive cohort views; no notebook or competition CSV is committed to GitHub.
+The self-contained competition notebook investigates a concrete scouting error in the official tracking files. In all three Combine cohorts, reported `dis` behaves approximately like squared frame displacement, although the data dictionary calls it distance in yards. Game `dis` behaves like ordinary distance. Reconstructing pass-rush drill path from x/y moves **25 of 44** 2025 participants by at least ten within-year movement rank places compared with summing Combine `dis`. Among 70 rookie pass rushers with at least 50 recorded get-off plays, the apparent Combine `dis`–get-off correlation is present in each cohort, while reconstructed path length has no consistent relationship. Position-adjusted intervals span zero, so this is a measurement and decision-quality finding, not a prospect forecast. `python -m batch.distance_study` reproduces the notebook's aggregate statistics from raw CSVs for the API and dashboard. The dashboard includes the same three figures plus interactive cohort views. The checked-in cohort-level artifacts let the UI run from a fresh clone without the raw competition CSVs.
 
 ## Measured findings from the notebook runs
 
@@ -42,7 +42,7 @@ The route-matched receiver screen covers 62 rookies with at least ten measured G
    .venv/bin/pip install -r requirements-notebook.lock.txt
    ```
 
-3. Download competition files into `data/raw/`. Keep this directory immutable after ingestion. Use `data/processed/` for derived feature tables and split manifests; both directories exist in a fresh clone, but their data files are ignored by Git.
+3. Download competition files into `data/raw/`. Keep this directory immutable after ingestion. Use `data/processed/` for derived feature tables and split manifests. The [data access guide](data/README.md) explains why raw competition CSVs are not redistributed and identifies the checked-in aggregates used by the UI.
 
    ```bash
    mkdir -p data/raw
@@ -93,7 +93,7 @@ The route-matched receiver screen covers 62 rookies with at least ten measured G
    docker compose up --build
    ```
 
-   Docker includes only the two small aggregate artifacts; `.dockerignore` excludes competition CSVs, processed player tables, reports, MLflow runs, and credentials.
+   Docker includes only the two small aggregate artifacts and cover/figure assets; `.dockerignore` excludes competition CSVs, processed player tables, reports, MLflow runs, notebooks, and credentials.
 
 ## Source layout
 
@@ -118,4 +118,4 @@ src/
 
 For the competition, prioritize a sound, narrow football finding and clear visualization. For the portfolio, the deployed interface should show evidence, uncertainty, data quality, and limitations as well as predictions. The HouseTS link supplied as a workflow example is a housing forecasting dataset and is not an NFL data source.
 
-Competition files and credentials must not be committed. Review the current competition rules before publishing raw data, derived player-level records, model artifacts, or a hosted demo.
+Raw competition files and credentials must not be committed. The [rules](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/rules) restrict distribution of the source data to people who have accepted them.
