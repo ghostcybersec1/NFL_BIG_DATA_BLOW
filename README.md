@@ -12,7 +12,7 @@ The current product is an **evidence and drill diagnostics service**. The footba
 
 ## Competition entry candidate
 
-The self-contained local notebook `notebooks/06_distance_trap_submission.ipynb` investigates a concrete scouting error in the official tracking files. In all three Combine cohorts, reported `dis` behaves approximately like squared frame displacement, although the data dictionary calls it distance in yards. Game `dis` behaves like ordinary distance. Reconstructing pass-rush drill path from x/y moves **25 of 44** 2025 participants by at least ten within-year movement rank places compared with summing Combine `dis`. Among 70 rookie pass rushers with at least 50 recorded get-off plays, the apparent Combine `dis`–get-off correlation is present in each cohort, while reconstructed path length has no consistent relationship. Position-adjusted intervals span zero, so this is a measurement and decision-quality finding, not a prospect forecast. The [public Kaggle notebook](https://www.kaggle.com/code/alberttableau/nfl-2027-pass-rush-distance-audit) completed successfully and writes three figures plus an aggregate report. `python -m batch.distance_study` reproduces the notebook's aggregate statistics from raw CSVs for the API and dashboard. The local `reports/submission_candidate/writeup.md` is a short Kaggle writeup draft with embedded figures; the Writeup has not yet been submitted.
+The self-contained local notebook `notebooks/06_distance_trap_submission.ipynb` investigates a concrete scouting error in the official tracking files. In all three Combine cohorts, reported `dis` behaves approximately like squared frame displacement, although the data dictionary calls it distance in yards. Game `dis` behaves like ordinary distance. Reconstructing pass-rush drill path from x/y moves **25 of 44** 2025 participants by at least ten within-year movement rank places compared with summing Combine `dis`. Among 70 rookie pass rushers with at least 50 recorded get-off plays, the apparent Combine `dis`–get-off correlation is present in each cohort, while reconstructed path length has no consistent relationship. Position-adjusted intervals span zero, so this is a measurement and decision-quality finding, not a prospect forecast. The Kaggle notebook completed successfully and writes three figures plus an aggregate report; it is currently **private** at the owner's request. `python -m batch.distance_study` reproduces the notebook's aggregate statistics from raw CSVs for the API and dashboard. The local `reports/submission_candidate/writeup.md` is a short Kaggle writeup draft with embedded figures; the Writeup has not yet been submitted.
 
 ## Measured findings from the notebook runs
 
@@ -74,7 +74,7 @@ The route-matched receiver screen covers 62 rookies with at least ten measured G
    .venv/bin/python -m unittest discover -s tests -v
    ```
 
-   The scripts write `artifacts/ol_reference.json`, `artifacts/distance_study.json`, and local pipeline reports. Both service artifacts contain aggregates only; the distance-study artifact matches the public notebook's cohort statistics.
+   The scripts write `artifacts/ol_reference.json`, `artifacts/distance_study.json`, and local pipeline reports. Both service artifacts contain aggregates only; the distance-study artifact matches the notebook's cohort statistics.
 
 11. Run the API and dashboard locally:
 
